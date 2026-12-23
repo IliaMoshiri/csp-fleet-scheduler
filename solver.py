@@ -42,15 +42,28 @@ def build_csp(data):
 
 
 
+
 def select_unassigned_variable(csp, assignment, domains):
-    """
-    TODO 2:
-    Select a variable using:
-    - MRV
-    - Degree heuristic for ties
-    - Original task order for remaining ties
-    """
-    raise NotImplementedError
+    """Select a variable using MRV and Degree Heuristic."""
+
+    unassigned = [
+        var for var in csp.variables
+        if var not in assignment
+    ]
+
+    def priority(var):
+        # MRV: number of remaining values
+        mrv = len(domains[var])
+
+        # Degree: number of unassigned neighbors
+        degree = sum(
+            1 for neighbor in csp.neighbors[var]
+            if neighbor not in assignment
+        )
+
+        return (mrv, -degree)
+
+    return min(unassigned, key=priority)
 
 
 def order_domain_values(csp, var, assignment, domains):
