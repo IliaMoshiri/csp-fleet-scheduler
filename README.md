@@ -297,14 +297,6 @@ This project demonstrates:
 **Ilia Moshiri**
 
 - Course: Artificial Intelligence
-- Assignment: Computer Assignment 2
-- Semester: Fall 1405
-
-## 📚 References
-
-- Artificial Intelligence course lecture notes.
-- Computer Assignment 2 — CSP Fleet Scheduling specification.
-- Instructor-provided starter code and problem generator.
 
 ---
 
