@@ -1,7 +1,4 @@
-
 from csp_base import CSP, conflicts, validate_data
-
-
 
 def build_csp(data):
     """Build domains and the effective constraint graph."""
