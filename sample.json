@@ -1,0 +1,54 @@
+
+{
+  "robots": [
+    {"id": "R1", "battery": 8},
+    {"id": "R2", "battery": 5},
+    {"id": "R3", "battery": 9},
+    {"id": "R4", "battery": 4}
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "station": "S1",
+      "energy": 6,
+      "allowed_robots": ["R2", "R1"],
+      "allowed_slots": [1, 2, 5]
+    },
+    {
+      "id": "T2",
+      "station": "S2",
+      "energy": 3,
+      "allowed_robots": ["R1", "R2"],
+      "allowed_slots": [1, 2, 5]
+    },
+    {
+      "id": "T3",
+      "station": "S3",
+      "energy": 4,
+      "allowed_robots": ["R2", "R4"],
+      "allowed_slots": [1, 2, 5]
+    },
+    {
+      "id": "T5",
+      "station": "S1",
+      "energy": 3,
+      "allowed_robots": ["R2"],
+      "allowed_slots": [3, 4]
+    },
+    {
+      "id": "T6",
+      "station": "S1",
+      "energy": 3,
+      "allowed_robots": ["R4"],
+      "allowed_slots": [3, 4]
+    },
+    {
+      "id": "T4",
+      "station": "S1",
+      "energy": 4,
+      "allowed_robots": ["R3"],
+      "allowed_slots": [3, 1]
+    }
+  ],
+  "time_slots": [1, 2, 3, 4, 5]
+}
