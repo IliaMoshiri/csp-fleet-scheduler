@@ -1,5 +1,6 @@
 from csp_base import CSP, conflicts, validate_data
 
+
 def build_csp(data):
     """Build domains and the effective constraint graph."""
     validate_data(data)
@@ -39,7 +40,6 @@ def build_csp(data):
                 neighbors[y].append(x)
 
     return csp
-
 
 
 
@@ -102,18 +102,31 @@ def is_consistent(csp, var, value, assignment):
 
 
 def forward_checking(csp, var, value, assignment, domains):
-    """
-    TODO 5:
-    Remove incompatible values from unassigned
-    neighbors after assigning var = value.
+    """Prune incompatible values from unassigned neighbors."""
 
-    Return:
-        A new domains dictionary, or None
-        if any unassigned domain becomes empty.
+    # Copy domains to keep the parent branch unchanged
+    new_domains = {
+        v: values.copy()
+        for v, values in domains.items()
+    }
 
-    Do not modify the parent domains.
-    """
-    raise NotImplementedError
+    for neighbor in csp.neighbors[var]:
+        if neighbor in assignment:
+            continue
+
+        new_domains[neighbor] = [
+            neighbor_value
+            for neighbor_value in new_domains[neighbor]
+            if not conflicts(csp, var, value,
+                             neighbor, neighbor_value)
+        ]
+
+        # Stop if a neighbor has no remaining values
+        if not new_domains[neighbor]:
+            return None
+
+    return new_domains
+
 
 
 def solve_csp(csp):
