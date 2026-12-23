@@ -87,13 +87,18 @@ def order_domain_values(csp, var, assignment, domains):
     return sorted(domains[var], key=score)
 
 
+
 def is_consistent(csp, var, value, assignment):
-    """
-    TODO 4:
-    Check binary constraints against
-    already assigned neighbors.
-    """
-    raise NotImplementedError
+    """Check consistency with already assigned neighbors."""
+
+    for neighbor in csp.neighbors[var]:
+        if neighbor in assignment:
+            if conflicts(csp, var, value,
+                         neighbor, assignment[neighbor]):
+                return False
+
+    return True
+
 
 
 def forward_checking(csp, var, value, assignment, domains):
