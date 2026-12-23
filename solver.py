@@ -2,16 +2,47 @@
 from csp_base import CSP, conflicts, validate_data
 
 
+
 def build_csp(data):
-    """
-    TODO 1:
-    1. Validate input.
-    2. Build initial domains.
-    3. Enforce node consistency.
-    4. Build the effective constraint graph.
-    """
+    """Build domains and the effective constraint graph."""
     validate_data(data)
-    raise NotImplementedError
+
+    variables = [task["id"] for task in data["tasks"]]
+    batteries = {
+        robot["id"]: robot["battery"]
+        for robot in data["robots"]
+    }
+
+    domains = {}
+    neighbors = {var: [] for var in variables}
+    stations = {}
+
+    # Build domains and enforce node consistency
+    for task in data["tasks"]:
+        var = task["id"]
+        stations[var] = task["station"]
+        domains[var] = []
+
+        for robot in task["allowed_robots"]:
+            if task["energy"] <= batteries[robot]:
+                for slot in task["allowed_slots"]:
+                    domains[var].append((robot, slot))
+
+    csp = CSP(variables, domains, neighbors, stations)
+
+    # Build the undirected constraint graph
+    for i, x in enumerate(variables):
+        for y in variables[i + 1:]:
+            if any(
+                conflicts(csp, x, vx, y, vy)
+                for vx in domains[x]
+                for vy in domains[y]
+            ):
+                neighbors[x].append(y)
+                neighbors[y].append(x)
+
+    return csp
+
 
 
 def select_unassigned_variable(csp, assignment, domains):
