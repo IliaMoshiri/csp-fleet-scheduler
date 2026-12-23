@@ -66,17 +66,25 @@ def select_unassigned_variable(csp, assignment, domains):
     return min(unassigned, key=priority)
 
 
+
 def order_domain_values(csp, var, assignment, domains):
-    """
-    TODO 3:
-    Order values using LCV.
+    """Order domain values using LCV."""
 
-    Count the values removed from the current
-    domains of unassigned neighbors.
+    def score(value):
+        removed = 0
 
-    Preserve domain order when scores are equal.
-    """
-    raise NotImplementedError
+        for neighbor in csp.neighbors[var]:
+            if neighbor in assignment:
+                continue
+
+            for neighbor_value in domains[neighbor]:
+                if conflicts(csp, var, value,
+                             neighbor, neighbor_value):
+                    removed += 1
+
+        return removed
+
+    return sorted(domains[var], key=score)
 
 
 def is_consistent(csp, var, value, assignment):
