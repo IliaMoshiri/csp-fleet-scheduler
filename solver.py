@@ -130,13 +130,50 @@ def forward_checking(csp, var, value, assignment, domains):
 
 
 def solve_csp(csp):
-    """
-    TODO 6:
-    Implement Backtracking Search using
-    the functions defined above.
+    """Solve the CSP using backtracking search."""
 
-    Return:
-        A complete valid assignment, or None
-        if no solution exists.
-    """
-    raise NotImplementedError
+    # Detect empty initial domains
+    if any(not csp.domains[var] for var in csp.variables):
+        return None
+
+    def backtrack(assignment, domains):
+
+        # A complete assignment has been found
+        if len(assignment) == len(csp.variables):
+            return assignment.copy()
+
+        # Select a variable using MRV and Degree
+        var = select_unassigned_variable(
+            csp, assignment, domains
+        )
+
+        # Try values in LCV order
+        for value in order_domain_values(
+            csp, var, assignment, domains
+        ):
+            if not is_consistent(
+                csp, var, value, assignment
+            ):
+                continue
+
+            assignment[var] = value
+
+            # Apply forward checking
+            new_domains = forward_checking(
+                csp, var, value, assignment, domains
+            )
+
+            if new_domains is not None:
+                result = backtrack(
+                    assignment, new_domains
+                )
+
+                if result is not None:
+                    return result
+
+            # Undo the unsuccessful assignment
+            del assignment[var]
+
+        return None
+
+    return backtrack({}, csp.domains)
